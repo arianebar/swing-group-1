@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapping Digital Colonialism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF7;
+    --bg-card: #FFFFFF;
+    --bg-elevated: #F3F2EE;
+    --text-primary: #1A1A18;
+    --text-secondary: #6B6B65;
+    --text-tertiary: #9C9C95;
+    --border: #E5E4DF;
+    --border-hover: #CDCCC7;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --radius: 6px;
+    --radius-lg: 12px;
+    --cat-infrastructure: #4A3D8F;
+    --cat-infrastructure-bg: #EEEDFE;
+    --cat-infrastructure-light: #CECBF6;
+    --cat-data: #993C1D;
+    --cat-data-bg: #FAECE7;
+    --cat-data-light: #F5C4B3;
+    --cat-algorithmic: #185FA5;
+    --cat-algorithmic-bg: #E6F1FB;
+    --cat-algorithmic-light: #B5D4F4;
+    --cat-ip: #854F0B;
+    --cat-ip-bg: #FAEEDA;
+    --cat-ip-light: #FAC775;
+    --cat-platform: #0F6E56;
+    --cat-platform-bg: #E1F5EE;
+    --cat-platform-light: #9FE1CB;
+    --cat-labour: #993556;
+    --cat-labour-bg: #FBEAF0;
+    --cat-labour-light: #F4C0D1;
+    --cat-epistemic: #3B6D11;
+    --cat-epistemic-bg: #EAF3DE;
+    --cat-epistemic-light: #C0DD97;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413;
+      --bg-card: #1E1E1C;
+      --bg-elevated: #262624;
+      --text-primary: #EDEDEB;
+      --text-secondary: #A0A099;
+      --text-tertiary: #6B6B65;
+      --border: #333330;
+      --border-hover: #48483F;
+      --cat-infrastructure: #AFA9EC;
+      --cat-infrastructure-bg: #26215C;
+      --cat-infrastructure-light: #3C3489;
+      --cat-data: #F0997B;
+      --cat-data-bg: #4A1B0C;
+      --cat-data-light: #712B13;
+      --cat-algorithmic: #85B7EB;
+      --cat-algorithmic-bg: #042C53;
+      --cat-algorithmic-light: #0C447C;
+      --cat-ip: #FAC775;
+      --cat-ip-bg: #412402;
+      --cat-ip-light: #633806;
+      --cat-platform: #5DCAA5;
+      --cat-platform-bg: #04342C;
+      --cat-platform-light: #085041;
+      --cat-labour: #ED93B1;
+      --cat-labour-bg: #4B1528;
+      --cat-labour-light: #72243E;
+      --cat-epistemic: #97C459;
+      --cat-epistemic-bg: #173404;
+      --cat-epistemic-light: #27500A;
+    }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  /* HEADER */
+  .header {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 0.75rem;
+  }
+  .header h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.15;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+  .header p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 640px;
+    line-height: 1.65;
+  }
+
+  /* STATS */
+  .stats-row {
+    display: flex;
+    gap: 1px;
+    background: var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .stat-item {
+    flex: 1;
+    background: var(--bg-card);
+    padding: 1rem 1.25rem;
+    text-align: center;
+  }
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+  }
+
+  /* CONTROLS */
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+  }
+  .search-wrap svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-tertiary);
+    pointer-events: none;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 10px 14px 10px 42px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-wrap input::placeholder { color: var(--text-tertiary); }
+  .search-wrap input:focus { border-color: var(--border-hover); }
+
+  .filter-select {
+    padding: 10px 32px 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239C9C95' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    min-width: 160px;
+    transition: border-color 0.2s;
+  }
+  .filter-select:hover { border-color: var(--border-hover); }
+
+  .reset-btn {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .reset-btn:hover { background: var(--border); color: var(--text-primary); }
+
+  /* CATEGORY BLOCKS */
+  .category-block {
+    margin-bottom: 1.5rem;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+  }
+  .category-header {
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .category-header:hover { background: var(--bg-elevated); }
+  .category-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .category-info { flex: 1; }
+  .category-name {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+  }
+  .category-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .category-count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-tertiary);
+    flex-shrink: 0;
+    padding-top: 3px;
+  }
+  .category-chevron {
+    flex-shrink: 0;
+    margin-top: 4px;
+    transition: transform 0.25s ease;
+    color: var(--text-tertiary);
+  }
+  .category-block.open .category-chevron { transform: rotate(180deg); }
+
+  .category-examples {
+    display: none;
+    padding: 0 1.5rem 1.25rem;
+  }
+  .category-block.open .category-examples { display: block; }
+
+  .example-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 10px;
+  }
+
+  .example-card {
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .example-card:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+  .example-firm {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .example-tool {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+  .example-mechanism {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin-bottom: 8px;
+  }
+  .example-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+  }
+
+  .highlight {
+    background: #FAEEDA;
+    border-radius: 2px;
+    padding: 0 2px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .highlight { background: #412402; }
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    display: none;
+  }
+  .empty-state p {
+    color: var(--text-tertiary);
+    font-size: 14px;
+  }
+  .empty-state .empty-icon {
+    font-size: 32px;
+    margin-bottom: 1rem;
+    opacity: 0.4;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-tertiary);
+    line-height: 1.7;
+    font-family: var(--font-mono);
+  }
+
+  /* ANIMATION */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .category-block { animation: fadeIn 0.3s ease both; }
+  .category-block:nth-child(2) { animation-delay: 0.04s; }
+  .category-block:nth-child(3) { animation-delay: 0.08s; }
+  .category-block:nth-child(4) { animation-delay: 0.12s; }
+  .category-block:nth-child(5) { animation-delay: 0.16s; }
+  .category-block:nth-child(6) { animation-delay: 0.20s; }
+  .category-block:nth-child(7) { animation-delay: 0.24s; }
+
+  @media (max-width: 600px) {
+    .container { padding: 2rem 1rem 3rem; }
+    .controls { flex-direction: column; }
+    .filter-select { min-width: 100%; }
+    .stats-row { flex-direction: column; gap: 1px; }
+    .example-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="header">
+    <div class="header-eyebrow">SWING 2026 &mdash; Analytical report</div>
+    <h1>Mapping digital colonialism</h1>
+    <p>An interactive taxonomy of the mechanisms through which digital technologies reproduce colonial power structures. Search by company, tool, or region to explore how digital colonialism operates across infrastructure, data, governance, labour, and knowledge.</p>
+  </header>
+
+  <div class="stats-row" id="stats"></div>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="search" placeholder="Search a firm, tool, region..." />
+    </div>
+    <select class="filter-select" id="catFilter">
+      <option value="">All categories</option>
+    </select>
+    <select class="filter-select" id="regionFilter">
+      <option value="">All regions</option>
+    </select>
+    <button class="reset-btn" id="resetBtn">Reset</button>
+  </div>
+
+  <div id="results"></div>
+
+  <div class="empty-state" id="empty">
+    <div class="empty-icon">&#9676;</div>
+    <p>No results match your search. Try different keywords.</p>
+  </div>
+
+  <footer class="footer">
+    Sources: Kwet (2019), Couldry &amp; Mejias (2019), Ricaurte (2019), Crawford (2021), Amnesty International (2023), +972 Magazine (2024), Perrigo/TIME (2023), among others.<br>
+    Built for SWING Summer School 2026. Data is illustrative and intended as a starting point for further research.
+  </footer>
+</div>
+
+<script>
+const DATA = [
+  {
+    id: "infrastructure",
+    category: "Infrastructure colonialism",
+    colorVar: "infrastructure",
+    description: "Control of physical and cloud infrastructures by a few actors, creating structural dependency in the Global South.",
+    examples: [
+      { firm: "Amazon Web Services (AWS)", tool: "Cloud computing", mechanism: "Hosts ~32% of global cloud. Data from African, Asian and Latin American users is stored and processed in data centres in the Global North.", region: "Global", refs: "Kwet 2019" },
+      { firm: "Meta (Facebook)", tool: "Free Basics / Internet.org", mechanism: "Provides free but walled-garden internet access, shaping the digital experience of millions of users to Meta's ecosystem.", region: "Africa, South Asia", refs: "Kwet 2019, Nothias 2020" },
+      { firm: "Google", tool: "Equiano (subsea cable)", mechanism: "Massive investment in submarine cables linking Africa, deepening infrastructural dependency on a single corporate actor.", region: "Africa", refs: "Nothias 2020" },
+      { firm: "Huawei", tool: "Smart Cities / Safe Cities", mechanism: "Deployment of smart city infrastructure in Africa and Asia funded through Chinese loans, creating dual technological and financial dependency.", region: "Africa, Asia", refs: "Feldstein 2019" }
+    ]
+  },
+  {
+    id: "data",
+    category: "Data extractivism",
+    colorVar: "data",
+    description: "Massive extraction of data from the Global South, transformed into economic value captured by the North.",
+    examples: [
+      { firm: "Alphabet / Google", tool: "Search, Maps, Gmail", mechanism: "Global-scale behavioural data collection monetised through targeted advertising. Users in the South produce data but do not capture its value.", region: "Global", refs: "Couldry & Mejias 2019" },
+      { firm: "Clearview AI", tool: "Facial recognition", mechanism: "Scraped billions of images from social media without consent to train models deployed by law enforcement worldwide.", region: "Global", refs: "Hill 2020" },
+      { firm: "Sama / Scale AI", tool: "Data labelling", mechanism: "Outsourced data labelling to workers in Kenya, Uganda, and India, paid a fraction of the value created for AI models.", region: "East Africa, South Asia", refs: "Perrigo 2023" },
+      { firm: "23andMe", tool: "Genetic testing", mechanism: "Collection of genetic data from diverse populations, patented and monetised without equitable benefit to source communities.", region: "Global", refs: "TallBear 2013" }
+    ]
+  },
+  {
+    id: "algorithmic",
+    category: "Algorithmic governance",
+    colorVar: "algorithmic",
+    description: "Imposition of algorithmic decision-making and surveillance systems designed in the North, applied in the South without adaptation or consent.",
+    examples: [
+      { firm: "Palantir", tool: "Gotham / Foundry", mechanism: "Predictive analytics systems used for immigration control (ICE in the US) and deployed in humanitarian contexts.", region: "USA, Global", refs: "Brayne 2017" },
+      { firm: "Oosto (ex-AnyVision)", tool: "Facial recognition", mechanism: "Surveillance technology deployed at checkpoints in Palestine/West Bank for population movement control.", region: "Palestine", refs: "Amnesty 2023" },
+      { firm: "World Bank", tool: "Digital ID systems", mechanism: "Promotion of biometric digital identity systems (Aadhaar in India, NIIMS in Kenya) conditioning access to public services.", region: "India, Africa", refs: "Masiero 2020" },
+      { firm: "Israeli Defence Forces", tool: "Lavender / Gospel / Blue Wolf", mechanism: "Military AI systems for automated targeting and mass biometric surveillance in Palestine.", region: "Palestine", refs: "Abraham 2024, +972 Mag" }
+    ]
+  },
+  {
+    id: "ip",
+    category: "Intellectual property enclosure",
+    colorVar: "ip",
+    description: "Monopolisation of knowledge and technologies through patents, licences, and trade agreements, limiting the technological autonomy of the South.",
+    examples: [
+      { firm: "Microsoft", tool: "Proprietary licences / Office 365", mechanism: "Dependency of Southern public administrations on costly proprietary licences, hindering adoption of local open-source solutions.", region: "Global", refs: "Kwet 2019" },
+      { firm: "Monsanto (Bayer)", tool: "Seed patents + AgTech platforms", mechanism: "Patents on digitally optimised seeds coupled with agricultural data platforms, creating dual dependency.", region: "Africa, Latin America", refs: "Rotz et al. 2019" },
+      { firm: "OpenAI", tool: "GPT (proprietary models)", mechanism: "Trained on multilingual web corpora (including Southern content) but resulting models are behind paywalls and API access controls.", region: "Global", refs: "Bender et al. 2021" },
+      { firm: "Elsevier / Springer", tool: "Academic paywalls", mechanism: "Research often funded by Southern public institutions locked behind paywalls inaccessible to universities in those same countries.", region: "Global", refs: "Tennant et al. 2016" }
+    ]
+  },
+  {
+    id: "platform",
+    category: "Platform imperialism",
+    colorVar: "platform",
+    description: "Domination of Northern digital platforms over markets, communication, and culture in the Global South.",
+    examples: [
+      { firm: "Meta (Facebook / WhatsApp)", tool: "Social networks", mechanism: "In many Southern countries Facebook IS the internet. Control over information flow, content moderation, and the ad ecosystem.", region: "Global South", refs: "Vaidhyanathan 2018" },
+      { firm: "Uber", tool: "Ride-hailing platform", mechanism: "Destruction of local transport ecosystems, extraction of commissions, unilaterally imposed working conditions.", region: "Global", refs: "Amorim & Moda 2020" },
+      { firm: "Netflix", tool: "Streaming", mechanism: "Cultural domination via recommendation algorithms that favour English-language and Northern productions.", region: "Global", refs: "Lobato 2019" },
+      { firm: "TikTok (ByteDance)", tool: "Social network", mechanism: "Massive behavioural data extraction and export of an algorithmic attention-capture model from China.", region: "Global", refs: "Flew 2020" }
+    ]
+  },
+  {
+    id: "labour",
+    category: "Digital labour exploitation",
+    colorVar: "labour",
+    description: "Exploitation of Southern digital workers in the value chains of Northern tech companies.",
+    examples: [
+      { firm: "Sama (for OpenAI/Meta)", tool: "Content moderation / RLHF", mechanism: "Kenyan workers paid ~$2/hour to label traumatising content (violence, CSAM) to train AI safety filters.", region: "Kenya", refs: "Perrigo 2023" },
+      { firm: "Amazon", tool: "Mechanical Turk", mechanism: "Globally distributed micro-work without social protections, minimum wage, or recognition of worker status.", region: "Global", refs: "Irani 2015" },
+      { firm: "Apple / Samsung", tool: "Supply chain", mechanism: "Cobalt and coltan extraction in the DRC under dangerous conditions for digital device components.", region: "DRC, Central Africa", refs: "Crawford 2021" },
+      { firm: "Foxconn", tool: "Electronics assembly", mechanism: "Extreme working conditions in assembly plants, with workers as invisible infrastructure of the digital economy.", region: "China, India, Vietnam", refs: "Qiu 2016" }
+    ]
+  },
+  {
+    id: "epistemic",
+    category: "Epistemic colonialism",
+    colorVar: "epistemic",
+    description: "Imposition of Northern knowledge frameworks, languages, and technological norms as universal standards.",
+    examples: [
+      { firm: "Google", tool: "Google Translate / Search", mechanism: "Systemic linguistic bias: Northern languages are better served; Indigenous languages are marginalised or mistranslated.", region: "Global", refs: "Ricaurte 2019" },
+      { firm: "Wikipedia / Wikimedia", tool: "Collaborative encyclopedia", mechanism: "Massive under-representation of Southern knowledge: 80%+ articles are written from the Global North, imposing a Eurocentric worldview.", region: "Global", refs: "Graham et al. 2015" },
+      { firm: "OpenAI / Anthropic / Google", tool: "LLMs (GPT, Claude, Gemini)", mechanism: "Models trained primarily on Anglophone and Western corpora, encoding cultural and epistemic biases.", region: "Global", refs: "Bender et al. 2021" },
+      { firm: "IEEE / W3C / IETF", tool: "Technical standards", mechanism: "Internet and digital norms defined by Northern-dominated organisations without equitable Southern representation.", region: "Global", refs: "DeNardis 2014" }
+    ]
+  }
+];
+
+const catFilter = document.getElementById("catFilter");
+const regionFilter = document.getElementById("regionFilter");
+const searchInput = document.getElementById("search");
+const resultsDiv = document.getElementById("results");
+const emptyDiv = document.getElementById("empty");
+const statsDiv = document.getElementById("stats");
+const resetBtn = document.getElementById("resetBtn");
+
+// Populate filters
+const allRegions = [...new Set(DATA.flatMap(c => c.examples.map(e => e.region)))].sort();
+DATA.forEach(c => {
+  const o = document.createElement("option");
+  o.value = c.id;
+  o.textContent = c.category;
+  catFilter.appendChild(o);
+});
+allRegions.forEach(r => {
+  const o = document.createElement("option");
+  o.value = r;
+  o.textContent = r;
+  regionFilter.appendChild(o);
+});
+
+function highlightText(text, query) {
+  if (!query) return text;
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp(`(${escaped})`, 'gi'), '<span class="highlight">$1</span>');
+}
+
+function render() {
+  const q = searchInput.value.toLowerCase().trim();
+  const catV = catFilter.value;
+  const regV = regionFilter.value;
+  let html = "";
+  let totalExamples = 0;
+  let totalCats = 0;
+  let totalFirms = new Set();
+
+  DATA.forEach((cat, idx) => {
+    if (catV && cat.id !== catV) return;
+    const filtered = cat.examples.filter(ex => {
+      const matchRegion = !regV || ex.region.includes(regV);
+      const matchSearch = !q ||
+        ex.firm.toLowerCase().includes(q) ||
+        ex.tool.toLowerCase().includes(q) ||
+        ex.mechanism.toLowerCase().includes(q) ||
+        ex.region.toLowerCase().includes(q) ||
+        cat.category.toLowerCase().includes(q);
+      return matchRegion && matchSearch;
+    });
+    if (filtered.length === 0) return;
+    totalExamples += filtered.length;
+    totalCats++;
+    filtered.forEach(ex => totalFirms.add(ex.firm));
+
+    const isOpen = catV || q || regV ? "open" : "";
+
+    html += `<div class="category-block ${isOpen}">
+      <div class="category-header" onclick="this.parentElement.classList.toggle('open')">
+        <div class="category-dot" style="background: var(--cat-${cat.colorVar});"></div>
+        <div class="category-info">
+          <div class="category-name">${highlightText(cat.category, q)}</div>
+          <div class="category-desc">${cat.description}</div>
+        </div>
+        <div class="category-count">${filtered.length}</div>
+        <svg class="category-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="category-examples">
+        <div class="example-grid">`;
+
+    filtered.forEach(ex => {
+      html += `<div class="example-card">
+        <div class="example-firm">${highlightText(ex.firm, q)}</div>
+        <div class="example-tool" style="background: var(--cat-${cat.colorVar}-bg); color: var(--cat-${cat.colorVar});">${highlightText(ex.tool, q)}</div>
+        <div class="example-mechanism">${highlightText(ex.mechanism, q)}</div>
+        <div class="example-meta">
+          <span>${highlightText(ex.region, q)}</span>
+          <span>${ex.refs}</span>
+        </div>
+      </div>`;
+    });
+
+    html += `</div></div></div>`;
+  });
+
+  resultsDiv.innerHTML = html;
+  emptyDiv.style.display = totalExamples === 0 ? "block" : "none";
+
+  statsDiv.innerHTML = `
+    <div class="stat-item">
+      <div class="stat-number">${totalCats}</div>
+      <div class="stat-label">Categories</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">${totalFirms.size}</div>
+      <div class="stat-label">Firms</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">${totalExamples}</div>
+      <div class="stat-label">Examples</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">${allRegions.length}</div>
+      <div class="stat-label">Regions</div>
+    </div>`;
+}
+
+searchInput.addEventListener("input", render);
+catFilter.addEventListener("change", render);
+regionFilter.addEventListener("change", render);
+resetBtn.addEventListener("click", () => {
+  searchInput.value = "";
+  catFilter.value = "";
+  regionFilter.value = "";
+  render();
+});
+
+render();
+</script>
+
+</body>
+</html>
