@@ -55,6 +55,14 @@ body{font-family:var(--mono);background:var(--bg);color:var(--t1);-webkit-font-s
 .empty{text-align:center;padding:4rem 2rem;display:none}
 .empty p{color:var(--t3);font-size:13px}
 .footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--bl);font-size:11px;color:var(--t3);line-height:1.7}
+.charts-section{margin-bottom:3rem;padding-bottom:2.5rem;border-bottom:1px solid var(--bl)}
+.charts-title{font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:0.5rem}
+.charts-sub{font-size:12px;color:var(--t3);margin-bottom:1.5rem}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-card{border:1px solid var(--bl);border-radius:var(--r);background:var(--card);padding:1.25rem}
+.chart-card.full{grid-column:1/-1}
+.chart-label{font-family:var(--serif);font-size:14px;font-weight:400;margin-bottom:12px}
+@media(max-width:700px){.charts-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.container{padding:2.5rem 1rem 3rem}.controls{flex-direction:column}.search-wrap{max-width:100%}.stats-row{flex-direction:column}.ex-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -65,6 +73,15 @@ body{font-family:var(--mono);background:var(--bg);color:var(--t1);-webkit-font-s
 <div class="header-meta">Created during the SWING 2026 based on the<br>analytical report of group 1.</div>
 </header>
 <div class="stats-row" id="stats"></div>
+<div class="charts-section">
+<div class="charts-title">Overview of the dataset</div>
+<div class="charts-sub">Which companies appear most? Which regions are affected? Which forms of digital colonialism dominate?</div>
+<div class="charts-grid">
+<div class="chart-card full"><div class="chart-label">Most cited firms / actors</div><canvas id="chartFirms" height="220"></canvas></div>
+<div class="chart-card"><div class="chart-label">Examples by category</div><canvas id="chartCats" height="260"></canvas></div>
+<div class="chart-card"><div class="chart-label">Examples by region</div><canvas id="chartRegions" height="260"></canvas></div>
+</div>
+</div>
 <div class="controls">
 <div class="search-wrap">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
@@ -147,6 +164,52 @@ const firms=new Set(filtered.map(d=>d.firm));
 sD.innerHTML=`<div class="stat-item"><div class="stat-number">${Object.keys(groups).length}</div><div class="stat-label">Categories</div></div><div class="stat-item"><div class="stat-number">${firms.size}</div><div class="stat-label">Firms</div></div><div class="stat-item"><div class="stat-number">${filtered.length}</div><div class="stat-label">Examples</div></div>`}
 sI.addEventListener("input",render);catF.addEventListener("change",render);whoF.addEventListener("change",render);
 rB.addEventListener("click",()=>{sI.value="";catF.value="";whoF.value="";render()});render();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+(function(){
+const font=getComputedStyle(document.body).fontFamily;
+Chart.defaults.font.family=font;
+Chart.defaults.font.size=11;
+Chart.defaults.color="#5A5A55";
+const catColors={"Unequal concentration of power":"#4A3D8F","Violence and harm":"#993C1D","Extraction":"#185FA5","Dependency":"#854F0B","Cultural imperialism":"#0F6E56","Benevolence":"#993556"};
+const catBgs={"Unequal concentration of power":"#EEEDFE","Violence and harm":"#FAECE7","Extraction":"#E6F1FB","Dependency":"#FAEEDA","Cultural imperialism":"#E1F5EE","Benevolence":"#FBEAF0"};
+
+// 1. Firm frequency
+const firmCount={};
+DATA.forEach(d=>{
+const name=d.firm.replace(/\s*\(.*?\)\s*/g,'').replace(/\s*\/\s*/g,' / ').trim();
+firmCount[name]=(firmCount[name]||0)+1;
+});
+const firmSorted=Object.entries(firmCount).sort((a,b)=>b[1]-a[1]).slice(0,12);
+new Chart(document.getElementById("chartFirms"),{
+type:"bar",
+data:{labels:firmSorted.map(f=>f[0]),datasets:[{data:firmSorted.map(f=>f[1]),backgroundColor:"#4A3D8F",borderRadius:4,barThickness:18}]},
+options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{stepSize:1}},y:{grid:{display:false}}}}
+});
+
+// 2. Category frequency (all cat1+cat2+cat3)
+const catCount={};
+DATA.forEach(d=>{[d.cat1,d.cat2,d.cat3].filter(Boolean).forEach(c=>{catCount[c]=(catCount[c]||0)+1})});
+const catOrder=["Extraction","Dependency","Violence and harm","Unequal concentration of power","Benevolence","Cultural imperialism"];
+const catSorted=catOrder.filter(c=>catCount[c]).map(c=>[c,catCount[c]]);
+new Chart(document.getElementById("chartCats"),{
+type:"doughnut",
+data:{labels:catSorted.map(c=>c[0]),datasets:[{data:catSorted.map(c=>c[1]),backgroundColor:catSorted.map(c=>catColors[c[0]]||"#888"),borderWidth:0}]},
+options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{boxWidth:10,padding:8,font:{size:10}}}}}
+});
+
+// 3. Region frequency
+const regCount={};
+DATA.forEach(d=>{regCount[d.who]=(regCount[d.who]||0)+1});
+const regSorted=Object.entries(regCount).sort((a,b)=>b[1]-a[1]);
+const regColors=["#185FA5","#4A3D8F","#0F6E56","#854F0B","#993C1D","#993556","#3B6D11","#666","#999","#aaa","#bbb","#ccc"];
+new Chart(document.getElementById("chartRegions"),{
+type:"doughnut",
+data:{labels:regSorted.map(r=>r[0]),datasets:[{data:regSorted.map(r=>r[1]),backgroundColor:regColors.slice(0,regSorted.length),borderWidth:0}]},
+options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{boxWidth:10,padding:8,font:{size:10}}}}}
+});
+})();
 </script>
 </body>
 </html>
