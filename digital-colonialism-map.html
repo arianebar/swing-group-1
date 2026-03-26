@@ -7,208 +7,198 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Cousine:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F2EDDF;--card:#fff;--card-hover:#FAFAF7;--t1:#1A1A18;--t2:#5A5A55;--t3:#8A8A82;--border:#D6D3C8;--bl:#E5E2D8;--serif:'Libre Baskerville',Georgia,serif;--mono:'Cousine','Courier New',monospace;--r:8px}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:var(--mono);background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased}
-.container{max-width:1000px;margin:0 auto;padding:4rem 2rem 5rem}
-.header{margin-bottom:3.5rem}
-.header h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,4.2vw,2.6rem);line-height:1.3;max-width:740px;margin-bottom:2.5rem}
-.header-meta{font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:1.5rem}
-.stats-row{display:flex;gap:12px;margin-bottom:2rem;flex-wrap:wrap}
-.stat-item{border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.5rem;min-width:120px;background:transparent;flex:1}
-.stat-number{font-family:var(--serif);font-size:28px;font-weight:400;text-align:center}
-.stat-label{font-size:13px;color:var(--t2);text-align:center;margin-top:4px}
+:root{--bg:#F2EDDF;--card:#fff;--hover:#FAFAF7;--t1:#1A1A18;--t2:#5A5A55;--t3:#8A8A82;--border:#D6D3C8;--bl:#E5E2D8;--serif:'Libre Baskerville',Georgia,serif;--mono:'Cousine','Courier New',monospace;--r:8px}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:var(--mono);background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:4rem 2rem 5rem}
+.header{margin-bottom:3.5rem}.header h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,4.2vw,2.6rem);line-height:1.3;max-width:740px;margin-bottom:2.5rem}
+.meta{font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:1.5rem}
+.sr{display:flex;gap:12px;margin-bottom:2rem;flex-wrap:wrap}.si{border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.5rem;min-width:120px;flex:1}.sn{font-family:var(--serif);font-size:28px;font-weight:400;text-align:center}.sl{font-size:13px;color:var(--t2);text-align:center;margin-top:4px}
+.defs{margin-bottom:3rem;padding-bottom:2.5rem;border-bottom:1px solid var(--bl)}
+.defs-title{font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:.5rem}
+.defs-sub{font-size:12px;color:var(--t3);margin-bottom:1.5rem}
+.defs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.def-card{padding:1rem 1.15rem;border-radius:var(--r);border-left:4px solid #888;background:var(--card)}
+.def-name{font-family:var(--serif);font-weight:400;font-size:14px;margin-bottom:4px}
+.def-desc{font-size:12px;color:var(--t2);line-height:1.55}
+.charts{margin-bottom:3rem;padding-bottom:2.5rem;border-bottom:1px solid var(--bl)}
+.ct{font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:.5rem}
+.cs{font-size:12px;color:var(--t3);margin-bottom:1.5rem}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cc{border:1px solid var(--bl);border-radius:var(--r);background:var(--card);padding:1.25rem}
+.cc.full{grid-column:1/-1}
+.cw{position:relative;width:100%}.cw.bar{height:280px}.cw.donut{height:300px}
+.cl{font-family:var(--serif);font-size:14px;font-weight:400;margin-bottom:12px}
 .controls{display:flex;gap:12px;margin-bottom:2.5rem;align-items:center;flex-wrap:wrap}
-.search-wrap{flex:1;position:relative;min-width:220px;max-width:400px}
-.search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--t3);pointer-events:none}
-.search-wrap input{width:100%;padding:12px 14px 12px 42px;border:1px solid var(--border);border-radius:var(--r);background:transparent;color:var(--t1);font-family:var(--mono);font-size:14px;outline:none;transition:border-color .2s}
-.search-wrap input::placeholder{color:var(--t3)}
-.search-wrap input:focus{border-color:var(--t2)}
-.filter-select{padding:12px 36px 12px 14px;border:1px solid var(--border);border-radius:var(--r);background:transparent;color:var(--t1);font-family:var(--mono);font-size:14px;outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A8A82' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;transition:border-color .2s}
-.filter-select:hover{border-color:var(--t2)}
-.reset-btn{padding:12px 20px;border:1px solid var(--border);border-radius:var(--r);background:transparent;color:var(--t2);font-family:var(--mono);font-size:14px;cursor:pointer;transition:all .2s}
-.reset-btn:hover{border-color:var(--t2);color:var(--t1)}
-.cat-block{margin-bottom:12px;border:1px solid var(--bl);border-radius:var(--r);background:var(--card);overflow:hidden}
-.cat-head{padding:1.1rem 1.25rem;display:flex;align-items:center;gap:14px;cursor:pointer;user-select:none;transition:background .15s}
-.cat-head:hover{background:var(--card-hover)}
-.cat-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-.cat-info{flex:1}
-.cat-name{font-family:var(--serif);font-weight:400;font-size:16px}
-.cat-count{font-size:12px;color:var(--t3);flex-shrink:0}
-.cat-chev{flex-shrink:0;transition:transform .25s ease;color:var(--t3)}
-.cat-block.open .cat-chev{transform:rotate(180deg)}
-.cat-examples{display:none;padding:0 1.25rem 1.25rem}
-.cat-block.open .cat-examples{display:block}
-.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.ex-card{padding:1rem;border-radius:6px;border:1px solid var(--bl);background:var(--bg);transition:border-color .2s;cursor:pointer}
-.ex-card:hover{border-color:var(--border)}
-.ex-firm{font-family:var(--serif);font-weight:400;font-size:14px;margin-bottom:2px}
-.ex-tool{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;margin-bottom:6px}
-.ex-who{font-size:11px;color:var(--t3);margin-bottom:6px}
-.ex-cats{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
-.ex-cat-pill{font-size:10px;padding:2px 6px;border-radius:4px;border:1px solid var(--bl);color:var(--t2)}
-.ex-mechanism{font-size:12px;color:var(--t2);line-height:1.6;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.ex-card.expanded .ex-mechanism{-webkit-line-clamp:unset}
-.ex-toggle{font-size:11px;color:var(--t3);text-decoration:underline;margin-bottom:8px}
-.ex-meta{font-size:11px;color:var(--t3)}
+.sw{flex:1;position:relative;min-width:220px;max-width:400px}
+.sw svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--t3);pointer-events:none}
+.sw input{width:100%;padding:12px 14px 12px 42px;border:1px solid var(--border);border-radius:var(--r);background:transparent;color:var(--t1);font-family:var(--mono);font-size:14px;outline:none}
+.sw input::placeholder{color:var(--t3)}
+select.fs{padding:12px 36px 12px 14px;border:1px solid var(--border);border-radius:var(--r);background:transparent;color:var(--t1);font-family:var(--mono);font-size:14px;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238A8A82' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.rb{padding:12px 20px;border:1px solid var(--border);border-radius:var(--r);background:transparent;color:var(--t2);font-family:var(--mono);font-size:14px;cursor:pointer}
+.rb:hover{border-color:var(--t2);color:var(--t1)}
+.cb{margin-bottom:12px;border:1px solid var(--bl);border-radius:var(--r);background:var(--card);overflow:hidden}
+.ch{padding:1.1rem 1.25rem;display:flex;align-items:center;gap:14px;cursor:pointer;user-select:none;transition:background .15s}
+.ch:hover{background:var(--hover)}
+.cd{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.ci{flex:1}.cn{font-family:var(--serif);font-weight:400;font-size:16px}
+.cn-desc{font-size:11px;color:var(--t3);margin-top:2px;display:none}
+.cb.open .cn-desc{display:block}
+.cc2{font-size:12px;color:var(--t3);flex-shrink:0}
+.cv{flex-shrink:0;transition:transform .25s ease;color:var(--t3)}
+.cb.open .cv{transform:rotate(180deg)}
+.ce{display:none;padding:0 1.25rem 1.25rem}.cb.open .ce{display:block}
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.ec{padding:1rem;border-radius:6px;border:1px solid var(--bl);background:var(--bg);cursor:pointer}
+.ec:hover{border-color:var(--border)}
+.ef{font-family:var(--serif);font-weight:400;font-size:14px;margin-bottom:2px}
+.et{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;margin-bottom:6px}
+.ew{font-size:11px;color:var(--t3);margin-bottom:6px}
+.ep{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.epp{font-size:10px;padding:2px 6px;border-radius:4px;border:1px solid var(--bl);color:var(--t2)}
+.em{font-size:12px;color:var(--t2);line-height:1.6;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ec.expanded .em{-webkit-line-clamp:unset}
+.etg{font-size:11px;color:var(--t3);text-decoration:underline;margin-bottom:8px}
+.emt{font-size:11px;color:var(--t3)}
 .hl{background:#E8DFC6;border-radius:2px;padding:0 2px}
-.empty{text-align:center;padding:4rem 2rem;display:none}
-.empty p{color:var(--t3);font-size:13px}
+.empty{text-align:center;padding:4rem 2rem;display:none}.empty p{color:var(--t3);font-size:13px}
 .footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--bl);font-size:11px;color:var(--t3);line-height:1.7}
-.charts-section{margin-bottom:3rem;padding-bottom:2.5rem;border-bottom:1px solid var(--bl)}
-.charts-title{font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:0.5rem}
-.charts-sub{font-size:12px;color:var(--t3);margin-bottom:1.5rem}
-.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.chart-card{border:1px solid var(--bl);border-radius:var(--r);background:var(--card);padding:1.25rem}
-.chart-card.full{grid-column:1/-1}
-.chart-label{font-family:var(--serif);font-size:14px;font-weight:400;margin-bottom:12px}
-@media(max-width:700px){.charts-grid{grid-template-columns:1fr}}
-@media(max-width:600px){.container{padding:2.5rem 1rem 3rem}.controls{flex-direction:column}.search-wrap{max-width:100%}.stats-row{flex-direction:column}.ex-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.cg{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:2.5rem 1rem 3rem}.controls{flex-direction:column}.sw{max-width:100%}.sr{flex-direction:column}.eg{grid-template-columns:1fr}.defs-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="wrap">
 <header class="header">
 <h1>Mapping digital colonialism. An interactive taxonomy of the mechanisms through which digital technologies reproduce colonial power structures. Search by company & categories.</h1>
-<div class="header-meta">Created during the SWING 2026 based on the<br>analytical report of group 1.</div>
+<div class="meta">Created during the SWING 2026 based on the<br>analytical report of group 1.</div>
 </header>
-<div class="stats-row" id="stats"></div>
-<div class="charts-section">
-<div class="charts-title">Overview of the dataset</div>
-<div class="charts-sub">Which companies appear most? Which regions are affected? Which forms of digital colonialism dominate?</div>
-<div class="charts-grid">
-<div class="chart-card full"><div class="chart-label">Most cited firms / actors</div><canvas id="chartFirms" height="220"></canvas></div>
-<div class="chart-card"><div class="chart-label">Examples by category</div><canvas id="chartCats" height="260"></canvas></div>
-<div class="chart-card"><div class="chart-label">Examples by region</div><canvas id="chartRegions" height="260"></canvas></div>
+<div class="sr" id="stats"></div>
+
+<div class="defs">
+<div class="defs-title">Typology of digital colonialism</div>
+<div class="defs-sub">Based on Nothias (2025), with one addition by the group.</div>
+<div class="defs-grid" id="defsGrid"></div>
+</div>
+
+<div class="charts">
+<div class="ct">Overview of the dataset</div>
+<div class="cs">Which companies appear most? Which countries are affected? Which forms of digital colonialism dominate?</div>
+<div class="cg">
+<div class="cc full"><div class="cl">Most cited firms / actors</div><div class="cw bar"><canvas id="c1"></canvas></div></div>
+<div class="cc"><div class="cl">Examples by category</div><div class="cw donut"><canvas id="c2"></canvas></div></div>
+<div class="cc"><div class="cl">Examples by country / region</div><div class="cw donut"><canvas id="c3"></canvas></div></div>
 </div>
 </div>
+
 <div class="controls">
-<div class="search-wrap">
+<div class="sw">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
 <input type="text" id="search" placeholder="Search a firm, tool, country..." />
 </div>
-<select class="filter-select" id="catFilter"><option value="">All categories</option></select>
-<select class="filter-select" id="whoFilter"><option value="">All regions</option></select>
-<button class="reset-btn" id="resetBtn">Reset</button>
+<select class="fs" id="catFilter"><option value="">All categories</option></select>
+<select class="fs" id="whoFilter"><option value="">All countries</option></select>
+<button class="rb" id="resetBtn">Reset</button>
 </div>
 <div id="results"></div>
 <div class="empty" id="empty"><p>No results match your search.</p></div>
 <footer class="footer">
-Sources: Nothias 2025 (Journal of Communication), Effoduh 2025 (Business &amp; Human Rights Journal), Avila 2020 (Autonomy).<br>
+Sources: Nothias 2025 (Journal of Communication), Effoduh 2025 (Business &amp; Human Rights Journal), Avila 2020 (Autonomy), Zaleznik 2021.<br>
 Only facts with explicitly named companies/actors were included.
 </footer>
 </div>
+
 <script>
-const DATA=[
-{cat1:"Unequal concentration of power",cat2:"Dependency",cat3:"Benevolence",who:"Global South",firm:"Facebook (Meta)",tool:"Internet.org",mechanism:"In 2013, Mark Zuckerberg launched Internet.org. Framed as a philanthropic project, the initiative promised to bring connectivity to the two-thirds of the world\u2019s population that was not online then. One such project, Free Basics, sought to provide access to a set of services free of data charges. In 2022, leaked internal documents revealed that people who had been promised free data charges access had, in fact, been charged; in 2021 alone, this group of users paid nearly 100 million USD.",src:"Nothias 2025",pg:"p.385-386"},
-{cat1:"Unequal concentration of power",cat2:"",cat3:"",who:"Kenya",firm:"OT-Morpho (French IT company)",tool:"Electronic voting system",mechanism:"In 2017, Kenya held presidential elections. At the heart of this contest was a French IT company called OT-Morpho, to which the election commission had outsourced the electronic voting process. When the Kenyan Supreme Court requested access to the servers, OT-Morpho refused; the servers were located in France and thus out of legal reach.",src:"Nothias 2025",pg:"p.392"},
-{cat1:"Violence and harm",cat2:"",cat3:"",who:"South Africa / Kenya",firm:"Sama (for Facebook/Meta)",tool:"Content moderation",mechanism:"Daniel Motaung, a recent graduate from South Africa, accepted his first job as a content moderator for Sama. For $2.20/h, he was subjected to content described as \u201cmental torture.\u201d When he started organizing a union, he was fired. Today, he is suing both Sama and Facebook in Kenyan courts.",src:"Nothias 2025",pg:"p.385"},
-{cat1:"Violence and harm",cat2:"",cat3:"",who:"South Africa",firm:"Vumacam",tool:"Camera + AI surveillance network",mechanism:"In Johannesburg, Vumacam has been building a CCTV network of over 5,000 cameras. Private security companies use AI analytics and facial recognition\u2014found to be racially biased. Local activists argue it reinforces racialized inequalities tied to apartheid.",src:"Nothias 2025",pg:"p.385"},
-{cat1:"Violence and harm",cat2:"",cat3:"",who:"Kenya",firm:"Idemia (French company) + Kenyan state",tool:"National biometric ID project",mechanism:"Kenya\u2019s biometric ID project\u2014involving Idemia for technical implementation\u2014would exclude racial, ethnic, and religious minorities, with damaging consequences for employment, public services, and travel.",src:"Nothias 2025",pg:"p.387"},
-{cat1:"Violence and harm",cat2:"",cat3:"",who:"Democratic Republic of Congo",firm:"Cobalt mining supply chain",tool:"Smartphone batteries (cobalt)",mechanism:"Southern Congo holds ~3.4 million metric tons of cobalt, almost half of the world\u2019s supply. Workers face appalling conditions. In Kolwesi alone, thousands of children work in mining. Almost none of the profits go back to the local population.",src:"Nothias 2025",pg:"p.385"},
-{cat1:"Extraction",cat2:"",cat3:"",who:"Global South",firm:"Worldcoin (Sam Altman / OpenAI)",tool:"Iris biometric cryptocurrency",mechanism:"Worldcoin targeted poor populations in the Global South. Employees presented the project as \u201csocial assistance giveaway\u201d to collect biometric data; in return, they offered \u201cfree\u201d cash or AirPods. A U.S. tech company seeks to capture a market and extract data from impoverished communities by offering \u201cfree\u201d things.",src:"Nothias 2025",pg:"p.394"},
-{cat1:"Extraction",cat2:"",cat3:"",who:"Kenya",firm:"Cambridge Analytica",tool:"Political data harvesting",mechanism:"CA collected private data on 87 million people. In Kenya during 2013 and 2017 elections: rebranding Kenyatta\u2019s party, spreading misinformation, coordinating SMS campaigns. Nyabola: \u201cA political party went on a crusade against neo-colonial interference while paying a British company to package that message.\u201d",src:"Nothias 2025 + Effoduh 2025",pg:"p.392 / p.312"},
-{cat1:"Cultural imperialism",cat2:"",cat3:"",who:"Global South",firm:"Apple, Google, Amazon",tool:"Siri, Google Assistant, Alexa",mechanism:"Africa is home to ~2,000 languages (one-third of the world\u2019s). As of May 2024, Apple\u2019s Siri, Google Assistant, and Amazon\u2019s Alexa collectively service zero African languages.",src:"Nothias 2025",pg:"p.385"},
-{cat1:"Extraction",cat2:"Dependency",cat3:"",who:"Kenya",firm:"Safaricom (40% Vodafone)",tool:"M-Pesa mobile platform",mechanism:"Safaricom, 40% owned by German Vodafone, reported $620M profits in 2019, largely directed to foreign shareholders. Its M-Pesa platform collects extensive user data, raising privacy concerns due to foreign control.",src:"Effoduh 2025",pg:"p.309"},
-{cat1:"Dependency",cat2:"Unequal concentration of power",cat3:"",who:"African continent",firm:"Huawei",tool:"Digital Silk Road / data centre (Senegal)",mechanism:"In Senegal, Huawei\u2019s $79M data centre may shift data control from Western to Chinese servers, risking surveillance and dependency, reflecting neocolonial control despite China\u2019s lack of historical colonial ties.",src:"Effoduh 2025",pg:"p.309"},
-{cat1:"Extraction",cat2:"Dependency",cat3:"",who:"African continent",firm:"Google",tool:"Project Loon (high-altitude balloons)",mechanism:"Local governments partnered with Google on Project Loon. This enables Google to expand data collection on users\u2019 behaviours for targeted advertising, with primary benefits accruing to the company rather than fostering local data sovereignty.",src:"Effoduh 2025 + Avila 2020",pg:"p.308 / p.3"},
-{cat1:"Dependency",cat2:"Benevolence",cat3:"",who:"African continent",firm:"Facebook (Meta)",tool:"Free Basics program",mechanism:"Several African governments partnered with Facebook on Free Basics. This model enables Facebook to harvest metadata through proxy servers, creating a segregated \u2018poor internet\u2019 that benefits the company far more than local populations.",src:"Effoduh 2025",pg:"p.308-309"},
-{cat1:"Extraction",cat2:"",cat3:"",who:"Texas (USA)",firm:"Google",tool:"Fines for data collection",mechanism:"Google faced ~$3B in fines in 2024 and paid $1.4B to Texas in May 2025 for unauthorised data collection. These penalties equate to a few weeks\u2019 cash flow, allowing questionable practices to continue.",src:"Effoduh 2025",pg:"p.307"},
-{cat1:"Unequal concentration of power",cat2:"Extraction",cat3:"",who:"African continent",firm:"Google / SubCom",tool:"Undersea cable network",mechanism:"Google\u2019s partnership with SubCom to construct the world\u2019s largest private data network has sparked criticisms over surveillance risks, corporate data monopolisation and geopolitical tensions undermining local data sovereignty.",src:"Effoduh 2025",pg:"p.313-314"},
-{cat1:"Dependency",cat2:"",cat3:"",who:"Nigeria",firm:"Google / Andela",tool:"Tech talent accelerator",mechanism:"Nigeria\u2019s Andela partners with Google to train developers but channels talent towards global platforms, perpetuating dependency.",src:"Effoduh 2025",pg:"p.311"},
-{cat1:"Extraction",cat2:"Dependency",cat3:"",who:"African continent",firm:"VISA / MTN Group",tool:"MoMo mobile money",mechanism:"MTN Group dominates mobile money via MoMo, integrating with Visa. This boosts inclusion but funnels transaction data offshore, stifling autonomous local innovation.",src:"Effoduh 2025",pg:"p.311"},
-{cat1:"Dependency",cat2:"",cat3:"",who:"Ethiopia",firm:"Ethio Telecom + Huawei",tool:"5G infrastructure",mechanism:"Ethiopia collaborates with Ethio Telecom to deploy Huawei-backed 5G under Digital Ethiopia 2025, yielding connectivity but raising sovereignty risks through Chinese data access protocols.",src:"Effoduh 2025",pg:"p.309"},
-{cat1:"Violence and harm",cat2:"Extraction",cat3:"",who:"USA",firm:"Amazon",tool:"ICE immigration data infrastructure",mechanism:"Amazon is the custodian of the most valuable dataset enabling deportations. Discriminatory, algorithm-driven immigration enforcement was used to fuel deportations with little scrutiny.",src:"Avila 2020",pg:"p.5"},
-{cat1:"Violence and harm",cat2:"",cat3:"",who:"Myanmar",firm:"Facebook (Meta)",tool:"Genocide facilitation",mechanism:"In Myanmar, Facebook\u2019s role has been crucial for the perpetration of a genocide.",src:"Avila 2020",pg:"p.2"},
-{cat1:"Unequal concentration of power",cat2:"",cat3:"",who:"Portugal to South Africa",firm:"Google",tool:"Equiano subsea cable",mechanism:"Google\u2019s third subsea cable pumps data from Portugal to South Africa.",src:"Avila 2020",pg:"p.3"},
-{cat1:"Violence and harm",cat2:"Benevolence",cat3:"",who:"USA (New Orleans)",firm:"Palantir",tool:"Predictive policing",mechanism:"Palantir provided predictive policing \u2018free of charge\u2019 to New Orleans for six years. Without public scrutiny, the program experimented on the population without their knowledge or consent.",src:"Avila 2020",pg:"p.5"},
-{cat1:"Dependency",cat2:"Unequal concentration of power",cat3:"",who:"Dozens of governments",firm:"Amazon and Microsoft",tool:"Cloud + office suites for governments",mechanism:"Amazon and Microsoft provide cloud services and entire office suites to dozens of governments. An entire nation delegating its digital services to a Silicon Valley company is alarming\u2014handling sensitive documents and critical national information.",src:"Avila 2020",pg:"p.3"},
-{cat1:"Cultural imperialism",cat2:"Dependency",cat3:"",who:"Global South",firm:"Big Tech (aggregate)",tool:"Digital education colonialism",mechanism:"Education offers the ultimate breeding ground for Big Tech imperialism. Product placement in schools captures emerging markets. Children passively learn technologies they cannot improve, adapt or build upon. This stagnates digital innovation.",src:"Avila 2020 / Kwet 2019",pg:"p.4"},
+const DATA=[{"cat1":"Unequal concentration of power","cat2":"Dependency","cat3":"Benevolence","who":"Global South","firm":"Facebook (Meta)","tool":"Internet.org","mechanism":"In 2013, Mark Zuckerberg launched Internet.org. Framed as a philanthropic project, the initiative promised to bring connectivity to the two-thirds of the world\u2019s population that was not online then. One such project, Free Basics, sought to provide access to a set of services free of data charges. In 2022, leaked internal documents revealed that people who had been promised free data charges access had, in fact, been charged; in 2021 alone, this group of users paid nearly 100 million USD.","src":"Nothias 2025","pg":"p.385-386"},{"cat1":"Unequal concentration of power","cat2":"","cat3":"","who":"Kenya","firm":"OT-Morpho (French IT company)","tool":"Electronic voting system","mechanism":"In 2017, Kenya held presidential elections. At the heart of this contest was a French IT company called OT-Morpho, to which the election commission had outsourced the electronic voting process. When the Kenyan Supreme Court requested access to the servers, OT-Morpho refused; the servers were located in France and thus out of legal reach.","src":"Nothias 2025","pg":"p.392"},{"cat1":"Violence and harm","cat2":"","cat3":"","who":"South Africa","firm":"Sama (for Facebook/Meta)","tool":"Content moderation","mechanism":"Daniel Motaung, a recent graduate from South Africa, accepted his first job as a content moderator for Sama. For $2.20/h, he was subjected to content described as \u201cmental torture.\u201d When he started organizing a union, he was fired. Today, he is suing both Sama and Facebook in Kenyan courts.","src":"Nothias 2025","pg":"p.385"},{"cat1":"Violence and harm","cat2":"","cat3":"","who":"South Africa","firm":"Vumacam","tool":"Camera + AI surveillance network","mechanism":"In Johannesburg, Vumacam has been building a CCTV network of over 5,000 cameras. Private security companies use AI analytics and facial recognition\u2014found to be racially biased. Local activists argue it reinforces racialized inequalities tied to apartheid.","src":"Nothias 2025","pg":"p.385"},{"cat1":"Violence and harm","cat2":"","cat3":"","who":"Kenya","firm":"Idemia (French company) + Kenyan state","tool":"National biometric ID project","mechanism":"Kenya\u2019s biometric ID project\u2014involving Idemia for technical implementation\u2014would exclude racial, ethnic, and religious minorities, with damaging consequences for employment, public services, and travel.","src":"Nothias 2025","pg":"p.387"},{"cat1":"Violence and harm","cat2":"","cat3":"","who":"Democratic Republic of Congo","firm":"Cobalt mining supply chain","tool":"Smartphone batteries (cobalt)","mechanism":"Southern Congo holds ~3.4 million metric tons of cobalt, almost half of the world\u2019s supply. Workers face appalling conditions. In Kolwesi alone, thousands of children work in mining. Almost none of the profits go back to the local population.","src":"Nothias 2025","pg":"p.385"},{"cat1":"Extraction","cat2":"","cat3":"","who":"Global South","firm":"Worldcoin (Tools for Humanity / Sam Altman)","tool":"Iris biometric cryptocurrency","mechanism":"Worldcoin targeted poor populations in the Global South. Employees presented the project as \u201csocial assistance giveaway\u201d to collect biometric data; in return, they offered \u201cfree\u201d cash or AirPods.","src":"Nothias 2025","pg":"p.394"},{"cat1":"Extraction","cat2":"","cat3":"","who":"Kenya","firm":"Cambridge Analytica","tool":"Political data harvesting","mechanism":"CA collected private data on 87 million people. In Kenya during 2013 and 2017 elections: rebranding Kenyatta\u2019s party, spreading misinformation, coordinating SMS campaigns.","src":"Nothias 2025 + Effoduh 2025","pg":"p.392 / p.312"},{"cat1":"Cultural imperialism","cat2":"","cat3":"","who":"Global South","firm":"Apple, Google, Amazon","tool":"Siri, Google Assistant, Alexa","mechanism":"Africa is home to ~2,000 languages (one-third of the world\u2019s). As of May 2024, Apple\u2019s Siri, Google Assistant, and Amazon\u2019s Alexa collectively service zero African languages.","src":"Nothias 2025","pg":"p.385"},{"cat1":"Extraction","cat2":"Dependency","cat3":"","who":"Kenya","firm":"Safaricom (40% owned by German Vodafone)","tool":"M-Pesa mobile platform","mechanism":"Safaricom, 40% owned by German Vodafone, reported $620 million in profits in 2019, largely directed to foreign shareholders. Its M-Pesa platform collects extensive user data, raising privacy concerns due to foreign control.","src":"Effoduh 2025","pg":"p.309"},{"cat1":"Dependency","cat2":"Unequal concentration of power","cat3":"","who":"African continent","firm":"Huawei","tool":"Digital Silk Road / data centre (Senegal)","mechanism":"In Senegal, Huawei\u2019s $79M data centre may shift data control from Western to Chinese servers, risking surveillance and dependency.","src":"Effoduh 2025","pg":"p.309"},{"cat1":"Extraction","cat2":"Dependency","cat3":"","who":"African continent","firm":"Google","tool":"Project Loon (high-altitude balloons)","mechanism":"Local governments partnered with Google on Project Loon. This enables Google to expand data collection on users\u2019 behaviours for targeted advertising, with primary benefits accruing to the company.","src":"Effoduh 2025 + Avila 2020","pg":"p.308 / p.3"},{"cat1":"Dependency","cat2":"Benevolence","cat3":"","who":"African continent","firm":"Facebook (Meta)","tool":"Free Basics program","mechanism":"Several African governments partnered with Facebook on Free Basics. This model enables Facebook to harvest metadata through proxy servers, creating a segregated \u2018poor internet\u2019 that benefits the company far more than local populations.","src":"Effoduh 2025","pg":"p.308-309"},{"cat1":"Extraction","cat2":"","cat3":"","who":"Texas","firm":"Google","tool":"Fines for unauthorised data collection","mechanism":"Google faced ~$3B in fines in 2024 and paid $1.4B to Texas in May 2025 for unauthorised data collection. These penalties equate to a few weeks\u2019 cash flow.","src":"Effoduh 2025","pg":"p.307"},{"cat1":"Unequal concentration of power","cat2":"Extraction","cat3":"","who":"African continent","firm":"Google / SubCom","tool":"Undersea cable network","mechanism":"Google\u2019s partnership with SubCom to construct the world\u2019s largest private data network has sparked criticisms over surveillance risks and corporate data monopolisation.","src":"Effoduh 2025","pg":"p.313-314"},{"cat1":"Dependency","cat2":"","cat3":"","who":"Nigeria","firm":"Google / Andela","tool":"Tech talent accelerator","mechanism":"Nigeria\u2019s Andela partners with Google to train developers but channels talent towards global platforms, perpetuating dependency.","src":"Effoduh 2025","pg":"p.311"},{"cat1":"Extraction","cat2":"Dependency","cat3":"","who":"African continent","firm":"VISA / MTN Group (South Africa)","tool":"MoMo mobile money","mechanism":"MTN Group dominates mobile money via MoMo, integrating with Visa. This boosts inclusion but funnels transaction data offshore.","src":"Effoduh 2025","pg":"p.311"},{"cat1":"Dependency","cat2":"","cat3":"","who":"Ethiopia","firm":"Ethio Telecom + Huawei","tool":"5G infrastructure","mechanism":"Ethiopia collaborates with Ethio Telecom to deploy Huawei-backed 5G under Digital Ethiopia 2025, raising sovereignty risks through Chinese data access protocols.","src":"Effoduh 2025","pg":"p.309"},{"cat1":"Violence and harm","cat2":"Extraction","cat3":"","who":"","firm":"Amazon","tool":"ICE immigration enforcement data infrastructure","mechanism":"Amazon is the custodian of the most valuable dataset enabling deportations. Discriminatory, algorithm-driven immigration enforcement was used to fuel deportations with little scrutiny.","src":"Avila 2020","pg":"p.5"},{"cat1":"Violence and harm","cat2":"","cat3":"","who":"Myanmar","firm":"Facebook (Meta)","tool":"Genocide facilitation (Myanmar)","mechanism":"In Myanmar, Facebook\u2019s role has been crucial for the perpetration of a genocide.","src":"Avila 2020 + Zaleznik 2021","pg":"p.2 / all"},{"cat1":"Unequal concentration of power","cat2":"","cat3":"","who":"Portugal to South Africa","firm":"Google","tool":"Equiano subsea cable","mechanism":"Google\u2019s third subsea cable pumps data from Portugal to South Africa.","src":"Avila 2020","pg":"p.3"}];
+
+const CATS_META=[
+{name:"Unequal concentration of power",desc:"A handful of key actors, through digital technologies, operate on a global scale.",c:"#4A3D8F",b:"#EEEDFE"},
+{name:"Violence and harm",desc:"Harms occur at various technological layers (hardware, software, infrastructure), both upstream and downstream.",c:"#993C1D",b:"#FAECE7"},
+{name:"Extraction",desc:"Extraction of profits, data, labour and natural resources. Parallels between historical land extraction and current data extraction.",c:"#185FA5",b:"#E6F1FB"},
+{name:"Dependency",desc:"Aggressively exporting technologies to lock people into products, establishing control of new markets and perpetual resource extraction.",c:"#854F0B",b:"#FAEEDA"},
+{name:"Cultural imperialism",desc:"Establishment of a dominant group\u2019s culture, knowledge, and perspective as a universal norm. English as default, data as dominant epistemology.",c:"#0F6E56",b:"#E1F5EE"},
+{name:"Benevolence",desc:"Discourse meant to obfuscate the violence of the system. Technologies framed as \u2018gifts\u2019, connectivity as \u2018progress\u2019 and \u2018human rights\u2019.",c:"#993556",b:"#FBEAF0"},
+{name:"Coloniality of knowledge",desc:"Added by group. Northern-produced norms, practices, and technical tools shape legal regimes and expertise hierarchies in Global South.",c:"#3B6D11",b:"#EAF3DE"}
 ];
 
-const CATS={"Unequal concentration of power":{color:"#4A3D8F",bg:"#EEEDFE"},"Violence and harm":{color:"#993C1D",bg:"#FAECE7"},"Extraction":{color:"#185FA5",bg:"#E6F1FB"},"Dependency":{color:"#854F0B",bg:"#FAEEDA"},"Cultural imperialism":{color:"#0F6E56",bg:"#E1F5EE"},"Benevolence":{color:"#993556",bg:"#FBEAF0"}};
+const CATS={};CATS_META.forEach(m=>{CATS[m.name]={c:m.c,b:m.b}});
+const ORDER=CATS_META.map(m=>m.name);
+
+// Render definitions
+const dg=document.getElementById("defsGrid");
+CATS_META.forEach(m=>{
+dg.innerHTML+=`<div class="def-card" style="border-left-color:${m.c}"><div class="def-name" style="color:${m.c}">${m.name}</div><div class="def-desc">${m.desc}</div></div>`;
+});
 
 const catF=document.getElementById("catFilter"),whoF=document.getElementById("whoFilter"),sI=document.getElementById("search"),rD=document.getElementById("results"),eD=document.getElementById("empty"),sD=document.getElementById("stats"),rB=document.getElementById("resetBtn");
 const allCats=[...new Set(DATA.flatMap(d=>[d.cat1,d.cat2,d.cat3].filter(Boolean)))].sort();
-const allWhos=[...new Set(DATA.map(d=>d.who))].sort();
+const allWhos=[...new Set(DATA.map(d=>d.who).filter(Boolean))].sort();
 allCats.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;catF.appendChild(o)});
 allWhos.forEach(w=>{const o=document.createElement("option");o.value=w;o.textContent=w;whoF.appendChild(o)});
 
 function hl(t,q){if(!q)return t;const e=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return t.replace(new RegExp(`(${e})`,'gi'),'<span class="hl">$1</span>')}
 
+// Group by ALL categories an example belongs to (not just cat1)
 function render(){
 const q=sI.value.toLowerCase().trim(),cv=catF.value,wv=whoF.value;
 const filtered=DATA.filter(d=>{
 const cats=[d.cat1,d.cat2,d.cat3].filter(Boolean);
-const mc=!cv||cats.includes(cv);
-const mw=!wv||d.who===wv;
-const mq=!q||d.firm.toLowerCase().includes(q)||d.tool.toLowerCase().includes(q)||d.mechanism.toLowerCase().includes(q)||d.who.toLowerCase().includes(q)||cats.some(c=>c.toLowerCase().includes(q));
-return mc&&mw&&mq});
+return(!cv||cats.includes(cv))&&(!wv||d.who===wv)&&(!q||d.firm.toLowerCase().includes(q)||d.tool.toLowerCase().includes(q)||d.mechanism.toLowerCase().includes(q)||d.who.toLowerCase().includes(q)||cats.some(c=>c.toLowerCase().includes(q)))});
+
+// Group: each example appears under its cat1 only (to avoid duplicates in the list)
+// But ALL categories are shown in pills on each card
 const groups={};
 filtered.forEach(d=>{if(!groups[d.cat1])groups[d.cat1]=[];groups[d.cat1].push(d)});
+
+// Also count how many examples mention each category (for the category header count)
+const catMentions={};
+filtered.forEach(d=>{[d.cat1,d.cat2,d.cat3].filter(Boolean).forEach(c=>{catMentions[c]=(catMentions[c]||0)+1})});
+
 let html="";
-const order=["Unequal concentration of power","Violence and harm","Extraction","Dependency","Cultural imperialism","Benevolence"];
-order.forEach(cat=>{
+ORDER.forEach(cat=>{
 if(!groups[cat])return;
-const items=groups[cat];const c=CATS[cat]||{color:"#888",bg:"#f0f0f0"};
+const items=groups[cat],co=CATS[cat]||{c:"#888",b:"#f0f0f0"};
+const mentionCount=catMentions[cat]||items.length;
 const isOpen=cv||q||wv?" open":"";
-html+=`<div class="cat-block${isOpen}"><div class="cat-head" onclick="this.parentElement.classList.toggle('open')"><div class="cat-dot" style="background:${c.color}"></div><div class="cat-info"><div class="cat-name">${hl(cat,q)}</div></div><div class="cat-count">${items.length}</div><svg class="cat-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div><div class="cat-examples"><div class="ex-grid">`;
+const meta=CATS_META.find(m=>m.name===cat);
+html+=`<div class="cb${isOpen}"><div class="ch" onclick="this.parentElement.classList.toggle('open')"><div class="cd" style="background:${co.c}"></div><div class="ci"><div class="cn">${hl(cat,q)}</div>${meta?`<div class="cn-desc">${meta.desc}</div>`:""}</div><div class="cc2">${items.length} example${items.length>1?"s":""}</div><svg class="cv" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></div><div class="ce"><div class="eg">`;
 items.forEach(d=>{
-const allc=[d.cat1,d.cat2,d.cat3].filter(Boolean);
-const pills=allc.map(cc=>`<span class="ex-cat-pill">${cc}</span>`).join("");
-html+=`<div class="ex-card" onclick="this.classList.toggle('expanded')"><div class="ex-firm">${hl(d.firm,q)}</div><div class="ex-tool" style="background:${c.bg};color:${c.color}">${hl(d.tool,q)}</div><div class="ex-who">${hl(d.who,q)}</div><div class="ex-cats">${pills}</div><div class="ex-mechanism">${hl(d.mechanism,q)}</div><div class="ex-toggle">click to expand</div><div class="ex-meta">${d.src} \u2014 ${d.pg}</div></div>`;
+const ac=[d.cat1,d.cat2,d.cat3].filter(Boolean);
+html+=`<div class="ec" onclick="this.classList.toggle('expanded')"><div class="ef">${hl(d.firm,q)}</div><div class="et" style="background:${co.b};color:${co.c}">${hl(d.tool,q)}</div>${d.who?`<div class="ew">${hl(d.who,q)}</div>`:""}<div class="ep">${ac.map(c=>{const cc=CATS[c]||{c:"#888"};return`<span class="epp" style="border-color:${cc.c};color:${cc.c}">${c}</span>`}).join("")}</div><div class="em">${hl(d.mechanism,q)}</div><div class="etg">click to expand</div><div class="emt">${d.src} \u2014 ${d.pg}</div></div>`;
 });
 html+=`</div></div></div>`;});
 rD.innerHTML=html;eD.style.display=filtered.length===0?"block":"none";
 const firms=new Set(filtered.map(d=>d.firm));
-sD.innerHTML=`<div class="stat-item"><div class="stat-number">${Object.keys(groups).length}</div><div class="stat-label">Categories</div></div><div class="stat-item"><div class="stat-number">${firms.size}</div><div class="stat-label">Firms</div></div><div class="stat-item"><div class="stat-number">${filtered.length}</div><div class="stat-label">Examples</div></div>`}
+sD.innerHTML=`<div class="si"><div class="sn">${Object.keys(groups).length}</div><div class="sl">Categories</div></div><div class="si"><div class="sn">${firms.size}</div><div class="sl">Firms</div></div><div class="si"><div class="sn">${filtered.length}</div><div class="sl">Examples</div></div>`}
 sI.addEventListener("input",render);catF.addEventListener("change",render);whoF.addEventListener("change",render);
 rB.addEventListener("click",()=>{sI.value="";catF.value="";whoF.value="";render()});render();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
 (function(){
-const font=getComputedStyle(document.body).fontFamily;
-Chart.defaults.font.family=font;
+Chart.defaults.font.family="'Cousine',monospace";
 Chart.defaults.font.size=11;
 Chart.defaults.color="#5A5A55";
-const catColors={"Unequal concentration of power":"#4A3D8F","Violence and harm":"#993C1D","Extraction":"#185FA5","Dependency":"#854F0B","Cultural imperialism":"#0F6E56","Benevolence":"#993556"};
-const catBgs={"Unequal concentration of power":"#EEEDFE","Violence and harm":"#FAECE7","Extraction":"#E6F1FB","Dependency":"#FAEEDA","Cultural imperialism":"#E1F5EE","Benevolence":"#FBEAF0"};
+Chart.defaults.responsive=true;
+Chart.defaults.maintainAspectRatio=false;
 
-// 1. Firm frequency
-const firmCount={};
-DATA.forEach(d=>{
-const name=d.firm.replace(/\s*\(.*?\)\s*/g,'').replace(/\s*\/\s*/g,' / ').trim();
-firmCount[name]=(firmCount[name]||0)+1;
-});
-const firmSorted=Object.entries(firmCount).sort((a,b)=>b[1]-a[1]).slice(0,12);
-new Chart(document.getElementById("chartFirms"),{
-type:"bar",
-data:{labels:firmSorted.map(f=>f[0]),datasets:[{data:firmSorted.map(f=>f[1]),backgroundColor:"#4A3D8F",borderRadius:4,barThickness:18}]},
-options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{stepSize:1}},y:{grid:{display:false}}}}
-});
+const cc={};CATS_META.forEach(m=>{cc[m.name]=m.c});
 
-// 2. Category frequency (all cat1+cat2+cat3)
-const catCount={};
-DATA.forEach(d=>{[d.cat1,d.cat2,d.cat3].filter(Boolean).forEach(c=>{catCount[c]=(catCount[c]||0)+1})});
-const catOrder=["Extraction","Dependency","Violence and harm","Unequal concentration of power","Benevolence","Cultural imperialism"];
-const catSorted=catOrder.filter(c=>catCount[c]).map(c=>[c,catCount[c]]);
-new Chart(document.getElementById("chartCats"),{
-type:"doughnut",
-data:{labels:catSorted.map(c=>c[0]),datasets:[{data:catSorted.map(c=>c[1]),backgroundColor:catSorted.map(c=>catColors[c[0]]||"#888"),borderWidth:0}]},
-options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{boxWidth:10,padding:8,font:{size:10}}}}}
-});
+// 1. Firms
+const fc={};DATA.forEach(d=>{const n=d.firm.replace(/\s*\(.*?\)\s*/g,'').trim();fc[n]=(fc[n]||0)+1});
+const fs=Object.entries(fc).sort((a,b)=>b[1]-a[1]).slice(0,12);
+new Chart(document.getElementById("c1"),{type:"bar",data:{labels:fs.map(f=>f[0]),datasets:[{data:fs.map(f=>f[1]),backgroundColor:"#4A3D8F",borderRadius:4,barThickness:18}]},options:{indexAxis:"y",plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{stepSize:1}},y:{grid:{display:false}}}}});
 
-// 3. Region frequency
-const regCount={};
-DATA.forEach(d=>{regCount[d.who]=(regCount[d.who]||0)+1});
-const regSorted=Object.entries(regCount).sort((a,b)=>b[1]-a[1]);
-const regColors=["#185FA5","#4A3D8F","#0F6E56","#854F0B","#993C1D","#993556","#3B6D11","#666","#999","#aaa","#bbb","#ccc"];
-new Chart(document.getElementById("chartRegions"),{
-type:"doughnut",
-data:{labels:regSorted.map(r=>r[0]),datasets:[{data:regSorted.map(r=>r[1]),backgroundColor:regColors.slice(0,regSorted.length),borderWidth:0}]},
-options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:"bottom",labels:{boxWidth:10,padding:8,font:{size:10}}}}}
-});
+// 2. Categories (count ALL mentions: cat1+cat2+cat3)
+const catC={};DATA.forEach(d=>{[d.cat1,d.cat2,d.cat3].filter(Boolean).forEach(c=>{catC[c]=(catC[c]||0)+1})});
+const co2=CATS_META.map(m=>m.name).filter(c=>catC[c]);
+const cs=co2.map(c=>[c,catC[c]]).sort((a,b)=>b[1]-a[1]);
+new Chart(document.getElementById("c2"),{type:"doughnut",data:{labels:cs.map(c=>c[0]),datasets:[{data:cs.map(c=>c[1]),backgroundColor:cs.map(c=>cc[c[0]]||"#888"),borderWidth:0}]},options:{plugins:{legend:{position:"bottom",labels:{boxWidth:10,padding:8,font:{size:10}}}}}});
+
+// 3. Countries
+const rc={};DATA.forEach(d=>{if(d.who)rc[d.who]=(rc[d.who]||0)+1});
+const rs=Object.entries(rc).sort((a,b)=>b[1]-a[1]);
+const rcl=["#185FA5","#4A3D8F","#0F6E56","#854F0B","#993C1D","#993556","#3B6D11","#666","#999","#aaa","#bbb","#ccc"];
+new Chart(document.getElementById("c3"),{type:"doughnut",data:{labels:rs.map(r=>r[0]),datasets:[{data:rs.map(r=>r[1]),backgroundColor:rcl.slice(0,rs.length),borderWidth:0}]},options:{plugins:{legend:{position:"bottom",labels:{boxWidth:10,padding:8,font:{size:10}}}}}});
 })();
 </script>
 </body>
